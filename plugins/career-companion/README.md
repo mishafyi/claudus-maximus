@@ -19,7 +19,7 @@ Activates when you mention jobs, careers, hiring, resumes, interviews, salaries,
 
 ## How it works
 
-Bundles the Zero G Talent MCP connector — `https://zerogtalent.com/api/mcp` (Streamable HTTP, read-only, no account needed) — exposing six read-only tools: `search_jobs` (relevance-ranked, like the site's AI chat; `sort: "new"` for a freshness listing), `get_job`, `resolve_company`, `search_people` (by name), `resolve_person` (exact name), `get_salary_stats` (pay statistics from disclosed salary ranges). When the connector is off, the skill says so and asks you to turn it on; resume help and mock interviews work without it.
+Bundles the Zero G Talent MCP connector — `https://zerogtalent.com/api/mcp` (Streamable HTTP, read-only, no account needed): job search ranked by meaning, full job descriptions, the companies that are hiring, company and people lookup by name, and pay statistics from disclosed salary ranges. When the connector is off, the skill says so and asks you to turn it on; resume help and mock interviews work without it.
 
 For scripts and other agents, the same data is a public API, described at `https://zerogtalent.com/api/agent/openapi.json`.
 
@@ -27,7 +27,7 @@ The connector also works outside Claude Code: in Claude.ai / Desktop / mobile ad
 
 ## What's inside
 
-- **The connector:** Zero G Talent's remote MCP server, 6 read-only tools.
+- **The connector:** Zero G Talent's remote MCP server, read-only.
 - **The skill:** the workflow, the output templates and the tips.
 
 ## Privacy

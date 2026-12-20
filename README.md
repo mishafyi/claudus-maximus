@@ -36,7 +36,7 @@ the plugin install above, so on the skills-CLI path add it yourself:
 | ------------------------------------- | ------- | ------------- | ---------------------------------------------------------------------------------- |
 | [diagram](#diagram)                   | 1.2.0   | visualization | Generates Mermaid diagrams from actual codebase analysis — not guesswork           |
 | [winning](#winning)                   | 0.8.1   | orchestration | Deploys parallel agents on competing strategies, keeps the winner                  |
-| [career-companion](#career-companion) | 1.5.0   | productivity  | Searches 40,000+ live jobs via the Zero G Talent MCP connector, answers pay questions, tailors resumes, runs mock interviews |
+| [career-companion](#career-companion) | 1.6.0   | productivity  | Searches 40,000+ live jobs via the Zero G Talent MCP connector, answers pay questions, tailors resumes, runs mock interviews |
 | [journalist](#journalist)             | 1.1.0   | productivity  | Newspaper prose discipline + narrative craft for any extended long-form writing    |
 
 ---
@@ -92,7 +92,7 @@ Goal → Refine → Deploy 3 agents → Verify → None pass? → Record learnin
 
 ### career-companion
 
-Career companion for frontier tech industries — space, AI, robotics, and defense. Powered by [Zero G Talent](https://zerogtalent.com) with live openings read from the companies' own hiring systems. Bundles the Zero G Talent MCP connector (`https://zerogtalent.com/api/mcp`, read-only, no account or API key) — six tools: relevance-ranked job search, full job descriptions, company resolution, people search by name, exact-name people lookup, and salary statistics.
+Career companion for frontier tech industries — space, AI, robotics, and defense. Powered by [Zero G Talent](https://zerogtalent.com) with live openings read from the companies' own hiring systems. Bundles the Zero G Talent MCP connector (`https://zerogtalent.com/api/mcp`, read-only, no account or API key): relevance-ranked job search, full job descriptions, companies that are hiring, company and people lookup by name, and salary statistics.
 
 **What it does:**
 
