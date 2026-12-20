@@ -46,7 +46,7 @@ Active jobs only. Default order is listing freshness (`createdAt` descending); a
         "name": "SpaceX",
         "slug": "spacex",
         "industry": "SPACE",
-        "logoUrl": "https://zerogtalent.com/logos/spacex.jpeg",
+        "logoUrl": "https://zerogtalent.com/logos/…",
         "country": "United States"
       },
       "applyUrl": "https://zerogtalent.com/space-jobs/spacex/sr-software-engineer-starlink-8924709002",
@@ -135,7 +135,7 @@ Fetch a single job's full details + up to 5 related active roles at the same com
       "name": "SpaceX",
       "slug": "spacex",
       "industry": "SPACE",
-      "logoUrl": "https://zerogtalent.com/logos/spacex.jpeg",
+      "logoUrl": "https://zerogtalent.com/logos/…",
       "country": "United States"
     },
     "applyUrl": "https://zerogtalent.com/space-jobs/spacex/sr-software-engineer-starlink-8924709002",
@@ -163,7 +163,7 @@ Fetch a single job's full details + up to 5 related active roles at the same com
         "name": "SpaceX",
         "slug": "spacex",
         "industry": "SPACE",
-        "logoUrl": "https://zerogtalent.com/logos/spacex.jpeg",
+        "logoUrl": "https://zerogtalent.com/logos/…",
         "country": "United States"
       },
       "applyUrl": "https://zerogtalent.com/space-jobs/spacex/ot-network-engineer-mission-systems-8925985002",
@@ -207,7 +207,7 @@ Deterministic, **alias-aware name resolver** — not a fuzzy search. A company n
       "slug": "openai",
       "industry": "AI",
       "url": "https://zerogtalent.com/ai-companies/openai",
-      "logoUrl": "https://zerogtalent.com/logos/openai.jpeg",
+      "logoUrl": "https://zerogtalent.com/logos/…",
       "website": "https://openai.com",
       "careersUrl": "https://jobs.ashbyhq.com/openai",
       "slogan": "OpenAI is an AI research and deployment company dedicated to…",
@@ -320,7 +320,7 @@ GET /api/agent/companies/search?stage=Seed&region=Europe&industry=space&limit=1
       "slug": "hylight",
       "industry": "SPACE",
       "url": "https://zerogtalent.com/space-companies/hylight",
-      "logoUrl": "https://zerogtalent.com/logos/hylight.png",
+      "logoUrl": "https://zerogtalent.com/logos/…",
       "website": "https://www.hylight.aero/",
       "careersUrl": "https://www.workatastartup.com/companies/hylight",
       "slogan": "Small unmanned hydrogen airships for long range monitoring",
@@ -537,7 +537,7 @@ Each person carries a profile's public fields only, and `company=` matches each 
       "url": "https://zerogtalent.com/people/jared-friedman",
       "headline": "Group Partner at Y Combinator",
       "company": "Y Combinator",
-      "avatar": "https://zerogtalent.com/avatars/jared-friedman.jpeg"
+      "avatar": "https://zerogtalent.com/avatars/…"
     }
   ],
   "total": 1
