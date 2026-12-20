@@ -1,6 +1,6 @@
 # Zero G Talent Agent API Reference
 
-Public, no authentication required. Built specifically for AI agents — slim JSON shape, pre-built URLs, plain-text description, no internal IDs or null fields.
+Public, no account needed. Built for AI assistants — slim JSON shape, pre-built URLs, plain-text description, no internal IDs or null fields.
 
 Example payloads below are real responses, trimmed; live counts and asset extensions change, so treat the values as shape documentation rather than current data.
 
@@ -84,12 +84,12 @@ Notes:
 
 ### Markdown Format (`format=md`)
 
-Compact text/markdown for token-efficient LLM consumption — one block per job with title, metadata, and links to apply / full JD:
+Compact text/markdown — one block per job with title, metadata, and links to apply / full JD:
 
 ```
 **{title}** at {company}
 {location} | {employmentType} | {salary}
-[Apply]({applyUrl}) | [JD]({jdUrl})
+[Apply](applyUrl) | [JD](jdUrl)
 
 Showing 10 of 1667 results
 Next: offset=10
@@ -217,7 +217,7 @@ Deterministic, **alias-aware name resolver** — not a fuzzy search. A company n
       "foundedYear": 2015,
       "employeeCount": 7457,
       "stage": "Growth",
-      "funding": "$201.0B",
+      "funding": "…",
       "investors": "Andreessen Horowitz; Mana Ventures; VU Venture Partners, And…",
       "portfolios": ["a16z", "founders-fund", "sequoia"],
       "socials": {
@@ -330,7 +330,7 @@ GET /api/agent/companies/search?stage=Seed&region=Europe&industry=space&limit=1
       "foundedYear": 2022,
       "employeeCount": 22,
       "stage": "Seed",
-      "funding": "$4.4M",
+      "funding": "…",
       "investors": "Y Combinator, Collaborative Fund, Kima Ventures, SkyDeck Berkeley, Ring Capital",
       "batch": "S23",
       "ycIndustry": "Industrials",
@@ -550,12 +550,12 @@ Each person carries a profile's public fields only, and `company=` matches each 
 
 ## MCP server (Claude connector)
 
-The same endpoints are exposed as MCP tools at `https://zerogtalent.com/api/mcp` (Streamable HTTP, no authentication, read-only): `search_jobs` (relevance-ranked by default — the site's AI-chat mode; `sort: "new"` for freshness), `get_job`, `resolve_company`, `resolve_person` (exact name), plus `search_people` — a name search over 180k+ profiles (the people whose name holds the query word for word, any case, no typos; headlines, bios and companies aren't searched), the same executor as the home-page chat. Output matches the endpoints above (markdown for jobs, JSON for company/people), but **the tool parameters are renamed**: `q`→`query`, `company`→`companies` (array), `addressCountry`→`country`, `addressRegion`→`region`, `remote` is a boolean, and `filters`/`format` are not exposed. Unknown keys are silently dropped by the schema, so REST parameter names sent to a tool are ignored without an error.
+The same endpoints are exposed as MCP tools at `https://zerogtalent.com/api/mcp` (Streamable HTTP, no account, read-only): `search_jobs` (relevance-ranked by default — the site's AI-chat mode; `sort: "new"` for freshness), `get_job`, `resolve_company`, `resolve_person` (exact name), plus `search_people` — a name search over 180k+ profiles (the people whose name holds the query word for word, any case, no typos; headlines, bios and companies aren't searched), the same executor as the home-page chat. Output matches the endpoints above (markdown for jobs, JSON for company/people), but **the tool parameters are renamed**: `q`→`query`, `company`→`companies` (array), `addressCountry`→`country`, `addressRegion`→`region`, `remote` is a boolean, and `filters`/`format` are not exposed. Unknown keys are silently dropped by the schema, so REST parameter names sent to a tool are ignored without an error.
 
-`search_people` has no REST equivalent — `/api/agent/people` is an exact-name resolver, so this is the one tool with no `curl` fallback. It returns `{total, showing, browseUrl, people[{name, headline, company, title, profileUrl}]}` (note `profileUrl`, not `url`; no `slug`/`linkedin`/`avatar`), defaults to 5 results, and `total` counts every profile the query matches.
+`search_people` has no REST equivalent — `/api/agent/people` is an exact-name resolver, so this is the one tool with no web address. It returns `{total, showing, browseUrl, people[{name, headline, company, title, profileUrl}]}` (note `profileUrl`, not `url`; no `slug`/`linkedin`/`avatar`), defaults to 5 results, and `total` counts every profile the query matches.
 
 - **Claude.ai / Desktop / mobile (any plan):** Customize → Connectors → Add custom connector → `https://zerogtalent.com/api/mcp`, or open the prefilled dialog: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zero%20G%20Talent&connectorUrl=https%3A%2F%2Fzerogtalent.com%2Fapi%2Fmcp`
-- **Claude Code:** `claude mcp add --transport http zerogtalent https://zerogtalent.com/api/mcp` (the `career-companion` plugin bundles this connector)
+- **Claude Code:** the `career-companion` plugin bundles this connector.
 - **Any MCP client:** point a Streamable HTTP transport at the URL. Legacy HTTP+SSE is not served.
 
-Privacy: the connector is read-only and unauthenticated — it needs no account and receives only the arguments Claude sends with a tool call. Zero G Talent's data handling is described at https://zerogtalent.com/privacy.
+Privacy: the connector is read-only and open — it needs no account and receives only the arguments Claude sends with a tool call. Zero G Talent's data handling is described at https://zerogtalent.com/privacy.
